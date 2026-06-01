@@ -1,0 +1,29 @@
+{
+  "name": "community_portal",
+  "version": "1.0.0",
+  "description": "The Local Community Event Portal is a responsive web application developed using:",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "serve": "node server.js"
+  },
+  "keywords": [
+    "community",
+    "events",
+    "html5",
+    "css3",
+    "javascript",
+    "jquery"
+  ],
+  "author": "Shaik Wasim",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jquery": "^3.7.1",
+    "mysql2": "^3.22.4"
+  }
+}

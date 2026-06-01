@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Help & Support Center
+    </title>
+
+    <!-- GOOGLE FONT -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- BOOTSTRAP -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="../css/styles.css"
+    >
+
+</head>
+
+<body>
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand"
+            href="../index.html"
+        >
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            Local Community Event Portal
+
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+        >
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div
+            class="collapse navbar-collapse"
+            id="navbarNav"
+        >
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">
+                        HOME
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">
+                        EVENTS
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="register.html">
+                        REGISTER
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="gallery.html">
+                        GALLERY
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="news.html">
+                        NEWS
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="help.html">
+                        HELP
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">
+                        CONTACT
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HELP HERO -->
+<section class="help-hero">
+    <div class="container text-center">
+        <h1>Help & Support Center</h1>
+        <p class="mt-3">
+            Find answers to common questions about registration, events, tickets and support.
+        </p>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="help-section py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about Community Events.</p>
+        </div>
+
+        <div class="accordion" id="faqAccordion">
+
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        How do I register for an event?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Open the Events page → choose an event → click Register Now → fill in your details → submit the form.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        Can I cancel my registration?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes. Contact the event organizer before the registration closing date.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        How do I receive my ticket?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Your confirmation details will be displayed after successful registration.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                        What payment methods are accepted?
+                    </button>
+                </h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        UPI, Debit Cards, Credit Cards and Net Banking are supported.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                        How can I contact support?
+                    </button>
+                </h2>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Use the Contact page or call the support number provided in the footer.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="support-card mt-5 text-center">
+            <h3>Need More Help?</h3>
+            <p>Our support team is available to assist you.</p>
+            <a href="contact.html" class="btn-main">Contact Support</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+<footer class="footer-section">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-4">
+<h3>🎉 CommunityPortal</h3>
+<p>
+Discover exciting local events and connect with your community. From sports to music, food to tech — there's something for everyone.
+</p>
+</div>
+
+<div class="col-md-4">
+<h4>QUICK LINKS</h4>
+<ul class="footer-links">
+<li><a href="events.html">Events</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="register.html">Register</a></li>
+<li><a href="feedback.html">Feedback</a></li>
+<li><a href="news.html">News</a></li>
+<li><a href="help.html">Help</a></li>
+</ul>
+</div>
+
+<div class="col-md-4">
+<h4>CONTACT</h4>
+<p>📍 Hyderabad, India</p>
+<p>📞 +91 9392318945</p>
+<p>📧 connect@communityportal.in</p>
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center">
+<p>© 2026 CommunityPortal. All Rights Reserved.</p>
+</div>
+
+</div>
+
+</footer>
+
+<!-- =========================================
+     SCRIPTS
+========================================= -->
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../js/main.js"></script>
+
+</body>
+
+</html>

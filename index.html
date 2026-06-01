@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Local Community Event Portal
+    </title>
+
+    <!-- GOOGLE FONT -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- BOOTSTRAP -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/styles.css"
+    >
+
+<style>
+.hero-section{
+min-height:100vh;
+padding-top:100px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:linear-gradient(rgba(8,12,30,.82),rgba(8,12,30,.82)),url('assets/images/community/parade.jpg');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+.hero-overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(5,10,25,.75);
+z-index:1;
+}
+.hero-content{
+position:relative;
+z-index:2;
+}
+.hero-title{
+font-size:7rem;
+font-weight:900;
+line-height:0.95;
+font-family:Georgia, serif;
+color:#f8fafc;
+text-shadow:0 10px 30px rgba(0,0,0,.4);
+margin-bottom:20px;
+}
+.hero-title span{
+color:#ff7a00;
+}
+.hero-text{
+color:#e5e7eb;
+font-size:1.5rem;
+max-width:900px;
+margin:0 auto 40px;
+line-height:1.8;
+}
+.small-heading{
+color:#ff7a00;
+border:2px solid #ff7a00;
+padding:12px 35px;
+border-radius:50px;
+display:inline-block;
+margin-bottom:35px;
+font-size:18px;
+font-weight:700;
+letter-spacing:2px;
+background:rgba(0,0,0,.25);
+}
+.navbar{
+background:#050816!important;
+}
+.navbar-brand{
+color:#ff7b00!important;
+font-weight:800;
+}
+.nav-link{
+color:#fff!important;
+font-weight:600;
+}
+.nav-link:hover{
+color:#ff7b00!important;
+}
+.btn-main{
+background:#ff7a00;
+color:#fff;
+border:none;
+padding:18px 40px;
+border-radius:18px;
+font-size:20px;
+font-weight:700;
+margin:10px;
+}
+.btn-outline-custom{
+border:2px solid rgba(255,255,255,.4);
+background:rgba(255,255,255,.08);
+color:#fff;
+padding:18px 40px;
+border-radius:18px;
+font-size:20px;
+font-weight:700;
+margin:10px;
+}
+
+body{
+background:linear-gradient(135deg,#eef2ff 0%,#f8fafc 45%,#dbeafe 100%);
+font-family:'Poppins',sans-serif;
+}
+
+#welcomeBanner{
+border-radius:30px !important;
+padding:60px !important;
+position:relative;
+overflow:hidden;
+box-shadow:0 20px 50px rgba(37,99,235,.25) !important;
+}
+
+#welcomeBanner::before{
+content:"";
+position:absolute;
+width:350px;
+height:350px;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+top:-120px;
+right:-100px;
+}
+
+#welcomeBanner::after{
+content:"";
+position:absolute;
+width:250px;
+height:250px;
+border-radius:50%;
+background:rgba(255,255,255,.06);
+bottom:-100px;
+left:-80px;
+}
+
+#events{
+padding:50px 0;
+}
+
+#events h2{
+font-size:3rem;
+font-weight:800;
+color:#0f172a;
+}
+
+#events h2::after{
+content:"";
+display:block;
+width:120px;
+height:5px;
+margin:15px auto;
+border-radius:20px;
+background:linear-gradient(90deg,#2563eb,#10b981);
+}
+
+.event-card{
+background:#fff;
+border-radius:24px;
+padding:30px;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+transition:.4s;
+border:1px solid rgba(37,99,235,.08);
+}
+
+.event-card:hover{
+transform:translateY(-10px);
+box-shadow:0 25px 60px rgba(37,99,235,.18);
+}
+
+.event-content h4{
+font-weight:800;
+color:#0f172a;
+}
+
+.event-content p:last-child{
+display:inline-block;
+padding:10px 15px;
+border-radius:12px;
+background:#eff6ff;
+color:#2563eb;
+font-weight:700;
+}
+
+/* GALLERY IMAGE HOVER EFFECT */
+#gallery img{
+  transition:all 0.4s ease;
+  cursor:pointer;
+}
+#gallery img:hover{
+  transform:scale(1.15);
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+  z-index:10;
+  position:relative;
+  border:4px solid #ff7a00;
+}
+
+.gallery-card{
+position:relative;
+}
+
+.gallery-caption{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:12px 15px;
+background:linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.2));
+color:#fff;
+font-weight:700;
+font-size:18px;
+text-align:left;
+border-radius:0 0 16px 16px;
+}
+
+.gallery-card:hover .gallery-caption{
+color:#ff7a00;
+}
+
+#feedback .form-control,
+#feedback .form-select{
+background:#0f172a;
+border:1px solid rgba(255,255,255,.1);
+color:white;
+padding:18px;
+border-radius:18px;
+}
+
+#feedback .form-control::placeholder{
+color:#9ca3af;
+}
+@media(max-width:768px){
+.hero-title{font-size:4rem;}
+}
+</style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+
+        <div class="container">
+
+            <a
+                class="navbar-brand"
+                href="index.html"
+            >
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                Local Community Event Portal
+
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+            >
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div
+                class="collapse navbar-collapse"
+                id="navbarNav"
+            >
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link active"
+                            href="index.html"
+                        >
+                            HOME
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="pages/events.html"
+                        >
+                            EVENTS
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="pages/gallery.html"
+                        >
+                            GALLERY
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="pages/register.html"
+                        >
+                            REGISTER
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#feedback">
+                            FEEDBACK
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#video-section">
+                            PROMO
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="pages/news.html"
+                        >
+                            NEWS
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="pages/contact.html"
+                        >
+                            CONTACT
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/help.html" target="_blank">
+                            HELP
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- =========================================
+         HERO SECTION
+    ========================================== -->
+
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+
+        <div class="container">
+
+            <div class="row align-items-center">
+                <div class="col-lg-12 text-center hero-content">
+                    <span class="small-heading">
+                        COMMUNITY EVENTS PORTAL
+                    </span>
+                    <h1 class="hero-title">
+                        Connect.<br>
+                        <span>Celebrate.</span><br>
+                        Experience More.
+                    </h1>
+                    <p class="hero-text">
+                        Discover amazing sports,
+                        music, technology, food
+                        and community events
+                        happening around your city.
+                    </p>
+                    <!-- HERO BUTTONS -->
+                    <div class="mt-4 hero-buttons">
+                        <!-- EVENTS -->
+                        <a
+                            href="pages/events.html"
+                            class="btn-main"
+                        >
+                            <i class="fa-solid fa-calendar-days"></i>
+                            Explore Events
+                        </a>
+                        <!-- REGISTER -->
+                        <a
+                            href="pages/register.html"
+                            class="btn-outline-custom"
+                        >
+                            <i class="fa-solid fa-user-plus"></i>
+                            Register Now
+                        </a>
+                        <!-- FIND EVENTS -->
+                        <button
+                            class="btn-main location-btn"
+                            onclick="findNearbyEvents(); document.getElementById('locationResult').scrollIntoView({behavior:'smooth'});"
+                        >
+                            <i class="fa-solid fa-location-dot"></i>
+                            Find My Near Events
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <!-- =========================================
+         WELCOME BANNER
+    ========================================== -->
+    <section class="container my-5">
+    <div id="welcomeBanner" class="p-5 text-center" style="background:linear-gradient(135deg,#2563eb,#06b6d4,#10b981);border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.15);">
+    <h2 id="mainHeader" style="color:white;font-size:42px;font-weight:800;">Welcome to Local Community Event Portal</h2>
+    <p class="highlight">Join exciting community activities and events.</p>
+    <span style="color:red;font-weight:bold;">50% OFF Early Registration</span>
+    </div>
+    </section>
+
+    
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="container my-5">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="font-size:3rem;color:#0f172a;">Community Gallery</h2>
+            <p class="text-muted">Explore photos and videos from our community events.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-sm-6">
+                <div class="gallery-card position-relative overflow-hidden rounded-4">
+                    <a href="pages/gallery.html">
+                        <img src="assets/images/community/gathering.jpg" class="img-fluid rounded-4 shadow gallery-image" style="height:250px;width:100%;object-fit:cover;">
+                        <div class="gallery-caption">Community Gathering</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="gallery-card position-relative overflow-hidden rounded-4">
+                    <a href="pages/gallery.html">
+                        <img src="assets/images/food/food_event.jpg" class="img-fluid rounded-4 shadow gallery-image" style="height:250px;width:100%;object-fit:cover;">
+                        <div class="gallery-caption">Food Festival</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="gallery-card position-relative overflow-hidden rounded-4">
+                    <a href="pages/gallery.html">
+                        <img src="assets/images/music/music_event.jpg" class="img-fluid rounded-4 shadow gallery-image" style="height:250px;width:100%;object-fit:cover;">
+                        <div class="gallery-caption">Music Event</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="gallery-card position-relative overflow-hidden rounded-4">
+                    <a href="pages/gallery.html">
+                        <img src="assets/images/tech/tech_event.jpg" class="img-fluid rounded-4 shadow gallery-image" style="height:250px;width:100%;object-fit:cover;">
+                        <div class="gallery-caption">Tech Event</div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+
+    </section>
+
+<!-- REGISTRATION SECTION -->
+<section id="register" class="container my-5">
+
+    <h2 class="text-center mb-4">🎟️ Event Registration</h2>
+
+    <form id="registrationForm" class="p-4 bg-white shadow rounded-4 border">
+
+        <div class="alert alert-info text-center mb-3">
+            Select an event to view the registration fee.
+        </div>
+
+        <input
+            type="text"
+            id="fullName"
+            class="form-control mb-3"
+            placeholder="Enter Name"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            class="form-control mb-3"
+            placeholder="Enter Email"
+            required
+        >
+
+        <input
+            type="tel"
+            id="phoneNumber"
+            class="form-control mb-3"
+            placeholder="Enter Phone Number"
+            pattern="[0-9]{10}"
+            required
+        >
+
+        <input
+            type="date"
+            id="eventDate"
+            class="form-control mb-3"
+            required
+        >
+
+<label for="eventType" class="form-label fw-bold">
+    🎟️ Select Event
+</label>
+
+<select
+    id="eventType"
+    name="eventType"
+    class="form-select mb-3"
+    onchange="showFee()"
+    style="height:55px;font-size:18px;"
+>
+    <option value="">Choose an Event</option>
+    <option value="Community Gathering">Community Gathering - ₹100</option>
+    <option value="Food Festival">Food Festival - ₹350</option>
+    <option value="Music Event">Music Event - ₹700</option>
+    <option value="Sports Event">Sports Event - ₹500</option>
+    <option value="Tech Event">Tech Event - ₹1200</option>
+    <option value="Art Exhibition">Art Exhibition - ₹450</option>
+</select>
+        <!-- FEE DISPLAY -->
+
+        <div class="alert alert-success">
+            Registration Fee:
+            <strong id="feeDisplay">₹0</strong>
+        </div>
+
+        <textarea
+            id="message"
+            class="form-control mb-3"
+            placeholder="Message"
+            rows="4"
+        ></textarea>
+
+        <button
+            type="button"
+            class="btn btn-primary w-100 py-3"
+            onclick="registerEvent()"
+        >
+            🎟️ Register Now
+        </button>
+
+        <output id="registrationOutput"></output>
+
+        <div
+            id="registerSuccess"
+            class="alert alert-success d-none mt-3"
+        >
+            Registration Successful
+        </div>
+
+        <div
+            id="registerError"
+            class="alert alert-danger d-none mt-3"
+        >
+            Registration Failed
+        </div>
+
+    </form>
+
+</section>
+
+
+
+    <!-- FEEDBACK SECTION -->
+    <section id="feedback" class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <div style="background:linear-gradient(135deg,#0b1220,#131c31);padding:50px;border-radius:30px;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 60px rgba(0,0,0,.35);">
+
+                    <h2 style="color:white;font-family:Georgia,serif;font-size:3rem;margin-bottom:40px;">
+                        Event Feedback
+                    </h2>
+
+                    <input type="text" id="feedbackName" class="form-control mb-4" placeholder="Your Name">
+
+                    <input type="tel" id="phone" class="form-control mb-4" placeholder="Phone Number" onblur="validatePhone()">
+
+
+                    <label class="text-white fs-5 mb-3">Your Rating</label>
+
+                    <div class="mb-4" style="font-size:35px;color:#ff7a00;">
+                        <input type="radio" name="rating" value="1"> ⭐
+                        <input type="radio" name="rating" value="2" class="ms-2"> ⭐⭐
+                        <input type="radio" name="rating" value="3" class="ms-2"> ⭐⭐⭐
+                        <input type="radio" name="rating" value="4" class="ms-2"> ⭐⭐⭐⭐
+                        <input type="radio" name="rating" value="5" class="ms-2"> ⭐⭐⭐⭐⭐
+                    </div>
+
+                    <textarea id="feedbackText" class="form-control mb-3" rows="6" placeholder="Share your experience, suggestions or comments..." onkeyup="countCharacters()"></textarea>
+
+                    <div class="text-end text-light mb-4">
+                        Characters: <span id="charCount">0</span>
+                    </div>
+
+                    <button class="btn w-100 py-3" style="background:#ff7a00;color:white;font-size:1.4rem;font-weight:700;border-radius:15px;">
+                        Submit Feedback
+                    </button>
+
+                    <output id="feedbackOutput" class="d-block mt-3 text-success fw-bold"></output>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section id="video-section" class="container my-5">
+    <h2 class="text-center mb-4">Event Promo Video</h2>
+    <video width="100%" controls autoplay muted loop playsinline oncanplay="videoReady()">
+    <source src="video/promo.mp4" type="video/mp4">
+    </video>
+    <p id="videoStatus"></p>
+    </section>
+
+    <!-- PREFERENCES SECTION -->
+    <section class="container my-5">
+    <h2>User Preferences</h2>
+    <button class="btn btn-success" onclick="savePreference()">Save Preference</button>
+    <button class="btn btn-danger" onclick="clearPreference()">Clear Preference</button>
+    </section>
+
+    <section class="container my-5">
+    <div class="p-5 rounded-5 shadow-lg" style="background:linear-gradient(135deg,#ffffff,#f8fafc);border:1px solid rgba(37,99,235,.1);">
+
+        <h2 class="text-center fw-bold mb-3" style="font-size:3rem;color:#0f172a;">
+            🌟 Community Bulletin
+        </h2>
+
+        <div style="width:120px;height:5px;background:linear-gradient(90deg,#2563eb,#10b981);margin:0 auto 30px;border-radius:20px;"></div>
+
+        <p class="lead text-center mb-4" style="color:#475569;max-width:1000px;margin:auto;">
+            Stay connected with exciting local activities, community celebrations, educational workshops and cultural programs happening across the city.
+        </p>
+
+        <div class="row g-4 mt-3">
+
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 h-100" style="background:#eff6ff;">
+                    <h4 class="fw-bold text-primary mb-3">📢 Community Highlights</h4>
+                    <ul style="line-height:2;">
+                        <li>🎵 Live Music Festivals every weekend</li>
+                        <li>⚽ Community Sports Championships</li>
+                        <li>🍔 Food & Cultural Festivals</li>
+                        <li>💻 Technology & Innovation Workshops</li>
+                        <li>🎨 Art Exhibitions and Creative Events</li>
+                        <li>🤝 Volunteer and Social Service Programs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 h-100" style="background:#ecfdf5;">
+                    <h4 class="fw-bold text-success mb-3">🏆 Why Join Our Events?</h4>
+                    <p style="line-height:1.9;color:#334155;">
+                        Community events create opportunities to learn new skills, meet new people, discover local talent and strengthen neighborhood connections. Through this portal, residents can register for events, share feedback, watch event highlights, explore galleries and find nearby events with ease.
+                    </p>
+                    <p style="line-height:1.9;color:#334155;">
+                        Our goal is to bring people together through engaging activities that promote culture, creativity, education and community development.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+    <!-- =========================================
+     JQUERY EXERCISES SECTION
+========================================= -->
+
+<section id="jquery-section" class="container my-5">
+
+<p id="helloWorld">Hello World!</p>
+<h2 class="text-center mb-4">jQuery Exercises</h2>
+
+<!-- Exercise 2 -->
+<div class="mb-5">
+<h3 id="jqueryHeading">Original Heading</h3>
+<p id="para1">First Paragraph</p>
+<p id="para2">Second Paragraph</p>
+<button id="hideParaBtn" class="btn btn-primary">Hide Paragraph</button>
+<button id="showParaBtn" class="btn btn-success ms-2">Show Paragraph</button>
+</div>
+
+<!-- Exercise 3 -->
+<div class="mb-5">
+<button id="hideBox" class="btn btn-danger">Hide</button>
+<button id="showBox" class="btn btn-success">Show</button>
+<button id="fadeOutBox" class="btn btn-warning">Fade Out</button>
+<button id="fadeInBox" class="btn btn-info">Fade In</button>
+<button id="toggleBox" class="btn btn-dark">Toggle</button>
+
+<div class="box bg-primary text-white p-3 m-2">Box 1</div>
+<div class="box bg-success text-white p-3 m-2">Box 2</div>
+<div class="box bg-danger text-white p-3 m-2">Box 3</div>
+</div>
+
+<!-- Exercise 4 -->
+<div class="mb-5">
+<input type="text" id="itemInput" class="form-control mb-2" placeholder="Enter Item">
+<button id="addItemBtn" class="btn btn-success">Add Item</button>
+<button id="removeAllBtn" class="btn btn-danger">Remove All</button>
+<ul id="itemList" class="mt-3"></ul>
+</div>
+
+<!-- Exercise 5 -->
+<div class="mb-5">
+<button id="colorBtn" class="btn btn-primary">Change Color</button>
+<div id="colorBox" class="border mt-3 d-flex align-items-center justify-content-center" style="height:120px;">
+    Click 'Change Color'
+</div>
+</div>
+
+<!-- Exercise 6 -->
+<div id="eventBox" class="p-4 border mb-3 text-center">
+Move Mouse, Click or Double Click Me
+</div>
+
+<p id="eventStatus" class="fw-bold text-primary mb-3">
+Waiting for User Action...
+</p>
+
+<input type="text" id="keyInput" class="form-control" placeholder="Type Something">
+<p id="keyOutput" class="mt-2"></p>
+
+</section>
+
+    <!-- =========================================
+         LOCATION RESULT SECTION
+    ========================================== -->
+
+    <section class="nearby-section">
+        <div class="container">
+            <div id="locationResult"></div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer" id="contact" style="background:#071126;color:#cbd5e1;padding:80px 0 30px;">
+        <div class="container">
+            <div class="row g-5">
+
+                <div class="col-lg-4">
+                    <h3 style="color:#ff7a00;font-weight:800;">
+                        🎉 CommunityPortal
+                    </h3>
+                    <p style="font-size:1.15rem;line-height:1.9;margin-top:20px;">
+                        Discover exciting local events and connect with your community.
+                        From sports to music, food to technology — there's something for everyone.
+                    </p>
+                </div>
+
+                <div class="col-lg-4">
+                    <h4 style="text-transform:uppercase;letter-spacing:2px;margin-bottom:25px;">
+                        Quick Links
+                    </h4>
+
+                    <p><a href="#events" style="color:#cbd5e1;text-decoration:none;">Events</a></p>
+                    <p><a href="pages/gallery.html" style="color:#cbd5e1;text-decoration:none;">Gallery</a></p>
+                    <p><a href="#register" style="color:#cbd5e1;text-decoration:none;">Register</a></p>
+                    <p><a href="#feedback" style="color:#cbd5e1;text-decoration:none;">Feedback</a></p>
+                    <p><a href="pages/news.html" style="color:#cbd5e1;text-decoration:none;">News</a></p>
+                    <p><a href="pages/help.html" style="color:#cbd5e1;text-decoration:none;">Help</a></p>
+                </div>
+
+                <div class="col-lg-4">
+                    <h4 style="text-transform:uppercase;letter-spacing:2px;margin-bottom:25px;">
+                        Contact
+                    </h4>
+
+                    <p>📍 Hyderabad, India</p>
+                    <p>📞 +91 9392318945</p>
+                    <p>📧 connect@communityportal.in</p>
+                </div>
+
+            </div>
+
+            <hr style="border-color:rgba(255,255,255,.1);margin:40px 0;">
+
+            <div class="text-center">
+                <p style="margin:0;font-size:1.1rem;">
+                    © 2026 CommunityPortal. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <!-- Local jQuery Example -->
+    <!-- <script src="js/jquery-3.7.1.min.js"></script> -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/main.js"></script>
+
+
+
+</script>
+<script>
+async function findNearbyEvents() {
+
+    const result = document.getElementById('locationResult');
+
+    result.innerHTML = `
+        <div class="alert alert-warning text-center">
+            📍 Detecting your live location...
+        </div>`;
+
+    if (!navigator.geolocation) {
+        result.innerHTML = '<div class="alert alert-danger">Location is not supported in this browser.</div>';
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(async function(position) {
+
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        let city = 'Your Area';
+
+        try {
+            const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
+            const data = await response.json();
+
+            city = data.address.city ||
+                   data.address.town ||
+                   data.address.state_district ||
+                   data.address.state ||
+                   'Your Area';
+        } catch(error) {
+            console.log(error);
+        }
+
+        // Expanded city list with 6 events each, each event: [eventName, venue, date, fee, status]
+        const eventsByCity = {
+            Hyderabad: {
+                state: "Telangana",
+                events: [
+                    ['⚽ Sports Championship', 'Gachibowli Stadium', '2026-06-10', '₹100', 'Open'],
+                    ['💻 Hackathon', 'T-Hub, Madhapur', '2026-06-17', '₹200', 'Open'],
+                    ['🎵 Music Festival', 'HITEX Exhibition Centre', '2026-06-24', '₹300', 'Open'],
+                    ['🍲 Food Carnival', 'Necklace Road', '2026-07-01', '₹150', 'Open'],
+                    ['🎨 Art Expo', 'Shilparamam', '2026-07-08', '₹120', 'Closed'],
+                    ['🎤 Standup Night', 'Ravindra Bharathi', '2026-07-15', '₹250', 'Open']
+                ]
+            },
+            Bangalore: {
+                state: "Karnataka",
+                events: [
+                    ['🤝 Community Gathering', 'Cubbon Park', '2026-06-11', '₹120', 'Open'],
+                    ['💻 Tech Meetup', 'Electronic City', '2026-06-18', '₹220', 'Open'],
+                    ['🎨 Art Exhibition', 'Chitrakala Parishath', '2026-06-25', '₹180', 'Open'],
+                    ['🎵 Jazz Night', 'Phoenix Marketcity', '2026-07-02', '₹350', 'Closed'],
+                    ['🍲 Food Festival', 'Lalbagh', '2026-07-09', '₹130', 'Open'],
+                    ['🎭 Theatre Fest', 'Rangashankara', '2026-07-16', '₹200', 'Open']
+                ]
+            },
+            Chennai: {
+                state: "Tamil Nadu",
+                events: [
+                    ['🏊 Swimming Competition', 'Marina Sports Club', '2026-06-12', '₹140', 'Open'],
+                    ['🍜 Food Festival', 'YMCA Grounds', '2026-06-19', '₹210', 'Open'],
+                    ['💻 Developer Meetup', 'IIT Madras Research Park', '2026-06-26', '₹250', 'Open'],
+                    ['🎵 Carnatic Concert', 'Music Academy', '2026-07-03', '₹400', 'Closed'],
+                    ['🎨 Art Expo', 'Kalakshetra', '2026-07-10', '₹170', 'Open'],
+                    ['🎬 Film Screening', 'Sathyam Cinemas', '2026-07-17', '₹220', 'Open']
+                ]
+            },
+            Mumbai: {
+                state: "Maharashtra",
+                events: [
+                    ['🎵 Music Festival', 'Jio World Garden', '2026-06-13', '₹300', 'Open'],
+                    ['⚽ Sports Event', 'Andheri Sports Complex', '2026-06-20', '₹180', 'Open'],
+                    ['🍜 Food Carnival', 'BKC Grounds', '2026-06-27', '₹250', 'Open'],
+                    ['🎭 Theatre Night', 'Prithvi Theatre', '2026-07-04', '₹350', 'Closed'],
+                    ['🎨 Art Fair', 'Jehangir Art Gallery', '2026-07-11', '₹200', 'Open'],
+                    ['💻 Startup Expo', 'NESCO Grounds', '2026-07-18', '₹400', 'Open']
+                ]
+            },
+            Delhi: {
+                state: "Delhi",
+                events: [
+                    ['🎤 Standup Night', 'Siri Fort Auditorium', '2026-06-14', '₹250', 'Open'],
+                    ['🍲 Food Festival', 'India Gate Lawns', '2026-06-21', '₹200', 'Open'],
+                    ['🎵 Sufi Concert', 'Jawaharlal Nehru Stadium', '2026-06-28', '₹450', 'Closed'],
+                    ['🎨 Art Expo', 'National Gallery of Modern Art', '2026-07-05', '₹180', 'Open'],
+                    ['💻 Tech Conference', 'Pragati Maidan', '2026-07-12', '₹500', 'Open'],
+                    ['🤝 Social Meetup', 'Connaught Place', '2026-07-19', '₹100', 'Open']
+                ]
+            },
+            Pune: {
+                state: "Maharashtra",
+                events: [
+                    ['🎵 Music Night', 'Balewadi Stadium', '2026-06-15', '₹230', 'Open'],
+                    ['💻 Hackathon', 'SPPU Campus', '2026-06-22', '₹180', 'Open'],
+                    ['🍲 Food Fest', 'Koregaon Park', '2026-06-29', '₹160', 'Open'],
+                    ['🎭 Theatre Fest', 'Balgandharva Rangmandir', '2026-07-06', '₹240', 'Closed'],
+                    ['🎨 Art Show', 'Art2Day Gallery', '2026-07-13', '₹110', 'Open'],
+                    ['🤝 Volunteer Drive', 'FC Road', '2026-07-20', '₹0', 'Open']
+                ]
+            },
+            Kolkata: {
+                state: "West Bengal",
+                events: [
+                    ['🎵 Rabindra Sangeet Fest', 'Nazrul Mancha', '2026-06-16', '₹190', 'Open'],
+                    ['💻 Startup Meetup', 'Salt Lake Sector V', '2026-06-23', '₹210', 'Open'],
+                    ['🍲 Food Carnival', 'Eco Park', '2026-06-30', '₹170', 'Open'],
+                    ['🎨 Art Carnival', 'Academy of Fine Arts', '2026-07-07', '₹150', 'Closed'],
+                    ['🎭 Play Night', 'Gyan Manch', '2026-07-14', '₹120', 'Open'],
+                    ['🤝 Social Service', 'Park Street', '2026-07-21', '₹0', 'Open']
+                ]
+            },
+            Ahmedabad: {
+                state: "Gujarat",
+                events: [
+                    ['🎨 Art Expo', 'CEPT University', '2026-06-17', '₹170', 'Open'],
+                    ['💻 Tech Fair', 'GIFT City', '2026-06-24', '₹250', 'Open'],
+                    ['🍲 Food Festival', 'Riverfront', '2026-07-01', '₹150', 'Open'],
+                    ['🎵 Garba Night', 'GMDC Ground', '2026-07-08', '₹300', 'Closed'],
+                    ['🎭 Drama Fest', 'Tagore Hall', '2026-07-15', '₹120', 'Open'],
+                    ['🤝 Community Meetup', 'Manek Chowk', '2026-07-22', '₹0', 'Open']
+                ]
+            },
+            Jaipur: {
+                state: "Rajasthan",
+                events: [
+                    ['🎭 Theatre Night', 'Jawahar Kala Kendra', '2026-06-18', '₹180', 'Open'],
+                    ['🍲 Food Carnival', 'Albert Hall Museum', '2026-06-25', '₹140', 'Open'],
+                    ['🎵 Folk Music Fest', 'Birla Auditorium', '2026-07-02', '₹220', 'Open'],
+                    ['🎨 Art Fair', 'City Palace', '2026-07-09', '₹160', 'Closed'],
+                    ['💻 IT Expo', 'Sitapura', '2026-07-16', '₹300', 'Open'],
+                    ['🤝 Social Gathering', 'Statue Circle', '2026-07-23', '₹0', 'Open']
+                ]
+            },
+            Kochi: {
+                state: "Kerala",
+                events: [
+                    ['🍲 Seafood Festival', 'Marine Drive', '2026-06-19', '₹200', 'Open'],
+                    ['🎵 Fusion Night', 'Lulu Mall', '2026-06-26', '₹250', 'Open'],
+                    ['🎨 Art Expo', 'Durbar Hall', '2026-07-03', '₹130', 'Open'],
+                    ['💻 Startup Meetup', 'Infopark', '2026-07-10', '₹170', 'Closed'],
+                    ['🎭 Drama Night', 'JT Pac', '2026-07-17', '₹150', 'Open'],
+                    ['🤝 Volunteer Drive', 'Fort Kochi', '2026-07-24', '₹0', 'Open']
+                ]
+            },
+            Visakhapatnam: {
+                state: "Andhra Pradesh",
+                events: [
+                    ['🎵 Beach Concert', 'RK Beach', '2026-06-20', '₹220', 'Open'],
+                    ['🍲 Food Fest', 'VUDA Park', '2026-06-27', '₹140', 'Open'],
+                    ['🎨 Art Show', 'Kailasagiri', '2026-07-04', '₹110', 'Open'],
+                    ['💻 Tech Expo', 'Andhra University', '2026-07-11', '₹210', 'Closed'],
+                    ['🎭 Stage Play', 'Kala Bharathi', '2026-07-18', '₹160', 'Open'],
+                    ['🤝 Social Meetup', 'Dolphin Circle', '2026-07-25', '₹0', 'Open']
+                ]
+            },
+            Lucknow: {
+                state: "Uttar Pradesh",
+                events: [
+                    ['🎨 Art Gallery', 'Lalit Kala Akademi', '2026-06-21', '₹150', 'Open'],
+                    ['🍲 Awadhi Food Fest', 'Hazratganj', '2026-06-28', '₹120', 'Open'],
+                    ['🎵 Ghazal Night', 'Sangeet Natak Akademi', '2026-07-05', '₹200', 'Open'],
+                    ['💻 Tech Symposium', 'IIT Lucknow', '2026-07-12', '₹300', 'Closed'],
+                    ['🎭 Theatre Fest', 'Bhartendu Natya Academy', '2026-07-19', '₹170', 'Open'],
+                    ['🤝 Community Gathering', 'Gomti Riverfront', '2026-07-26', '₹0', 'Open']
+                ]
+            },
+            Chandigarh: {
+                state: "Chandigarh",
+                events: [
+                    ['🎵 Rock Concert', 'Sector 17 Plaza', '2026-06-22', '₹250', 'Open'],
+                    ['🍲 Food Fiesta', 'Rose Garden', '2026-06-29', '₹160', 'Open'],
+                    ['🎨 Art Show', 'Government Museum & Art Gallery', '2026-07-06', '₹130', 'Open'],
+                    ['💻 Startup Expo', 'IT Park', '2026-07-13', '₹220', 'Closed'],
+                    ['🎭 Play Night', 'Tagore Theatre', '2026-07-20', '₹180', 'Open'],
+                    ['🤝 Social Service', 'Sukhna Lake', '2026-07-27', '₹0', 'Open']
+                ]
+            },
+            Bhopal: {
+                state: "Madhya Pradesh",
+                events: [
+                    ['🎨 Art Carnival', 'Bharat Bhavan', '2026-06-23', '₹160', 'Open'],
+                    ['🍲 Food Festival', 'Upper Lake', '2026-06-30', '₹130', 'Open'],
+                    ['🎵 Music Night', 'Ravindra Bhavan', '2026-07-07', '₹210', 'Open'],
+                    ['💻 Tech Meetup', 'DB City Mall', '2026-07-14', '₹190', 'Closed'],
+                    ['🎭 Drama Fest', 'Shaheed Bhavan', '2026-07-21', '₹170', 'Open'],
+                    ['🤝 Community Event', 'New Market', '2026-07-28', '₹0', 'Open']
+                ]
+            },
+            Indore: {
+                state: "Madhya Pradesh",
+                events: [
+                    ['🍲 Food Fest', 'Rajwada Palace', '2026-06-24', '₹150', 'Open'],
+                    ['🎵 Pop Concert', 'Brilliant Convention Centre', '2026-07-01', '₹200', 'Open'],
+                    ['🎨 Art Show', 'Patalpani', '2026-07-08', '₹120', 'Open'],
+                    ['💻 Startup Meetup', 'Crystal IT Park', '2026-07-15', '₹170', 'Closed'],
+                    ['🎭 Theatre Night', 'Abhay Prashal', '2026-07-22', '₹180', 'Open'],
+                    ['🤝 Volunteer Meetup', 'Treasure Island', '2026-07-29', '₹0', 'Open']
+                ]
+            },
+            Nagpur: {
+                state: "Maharashtra",
+                events: [
+                    ['🎵 Classical Night', 'VNIT Auditorium', '2026-06-25', '₹180', 'Open'],
+                    ['🍲 Orange City Food Fest', 'Ambazari Lake', '2026-07-02', '₹140', 'Open'],
+                    ['🎨 Art Expo', 'South Central Zone Cultural Centre', '2026-07-09', '₹110', 'Open'],
+                    ['💻 Tech Expo', 'MIHAN', '2026-07-16', '₹210', 'Closed'],
+                    ['🎭 Play Night', 'Chitnavis Centre', '2026-07-23', '₹170', 'Open'],
+                    ['🤝 Social Service', 'Zero Mile', '2026-07-30', '₹0', 'Open']
+                ]
+            },
+            Patna: {
+                state: "Bihar",
+                events: [
+                    ['🎨 Art Fair', 'Bihar Museum', '2026-06-26', '₹140', 'Open'],
+                    ['🍲 Food Carnival', 'Gandhi Maidan', '2026-07-03', '₹120', 'Open'],
+                    ['🎵 Folk Music Night', 'Kalidas Rangalaya', '2026-07-10', '₹180', 'Open'],
+                    ['💻 Tech Meetup', 'BIT Patna', '2026-07-17', '₹200', 'Closed'],
+                    ['🎭 Drama Fest', 'Ravindra Bhavan', '2026-07-24', '₹160', 'Open'],
+                    ['🤝 Community Event', 'Eco Park', '2026-07-31', '₹0', 'Open']
+                ]
+            },
+            Bhubaneswar: {
+                state: "Odisha",
+                events: [
+                    ['🎵 Music Festival', 'Kalinga Stadium', '2026-06-27', '₹220', 'Open'],
+                    ['🍲 Food Expo', 'Janata Maidan', '2026-07-04', '₹150', 'Open'],
+                    ['🎨 Art Expo', 'Odisha State Museum', '2026-07-11', '₹130', 'Open'],
+                    ['💻 Startup Meet', 'Infocity', '2026-07-18', '₹180', 'Closed'],
+                    ['🎭 Play Night', 'Rabindra Mandap', '2026-07-25', '₹170', 'Open'],
+                    ['🤝 Volunteer Drive', 'Ekamra Kanan', '2026-08-01', '₹0', 'Open']
+                ]
+            },
+            Goa: {
+                state: "Goa",
+                events: [
+                    ['🍲 Seafood Carnival', 'Miramar Beach', '2026-06-28', '₹250', 'Open'],
+                    ['🎵 EDM Night', 'Baga Beach', '2026-07-05', '₹400', 'Open'],
+                    ['🎨 Art Show', 'Kala Academy', '2026-07-12', '₹120', 'Open'],
+                    ['💻 Tech Conference', 'Panaji Convention Centre', '2026-07-19', '₹350', 'Closed'],
+                    ['🎭 Drama Fest', 'Campal Grounds', '2026-07-26', '₹150', 'Open'],
+                    ['🤝 Social Meetup', 'Dona Paula', '2026-08-02', '₹0', 'Open']
+                ]
+            },
+            Surat: {
+                state: "Gujarat",
+                events: [
+                    ['🎵 Garba Night', 'Indoor Stadium', '2026-06-29', '₹200', 'Open'],
+                    ['🍲 Food Festival', 'Dumas Beach', '2026-07-06', '₹130', 'Open'],
+                    ['🎨 Art Expo', 'Science Centre', '2026-07-13', '₹110', 'Open'],
+                    ['💻 Tech Meetup', 'Surat IT Park', '2026-07-20', '₹170', 'Closed'],
+                    ['🎭 Theatre Fest', 'Performing Arts Centre', '2026-07-27', '₹160', 'Open'],
+                    ['🤝 Volunteer Meetup', 'Gopi Talav', '2026-08-03', '₹0', 'Open']
+                ]
+            },
+            Coimbatore: {
+                state: "Tamil Nadu",
+                events: [
+                    ['🎨 Art Carnival', 'Brookefields Mall', '2026-06-30', '₹120', 'Open'],
+                    ['🍲 Food Fest', 'Race Course', '2026-07-07', '₹140', 'Open'],
+                    ['🎵 Music Night', 'Codissia Grounds', '2026-07-14', '₹180', 'Open'],
+                    ['💻 Startup Expo', 'TIDEL Park', '2026-07-21', '₹220', 'Closed'],
+                    ['🎭 Drama Night', 'Gandhi Park', '2026-07-28', '₹150', 'Open'],
+                    ['🤝 Social Service', 'VOC Park', '2026-08-04', '₹0', 'Open']
+                ]
+            },
+            Mysore: {
+                state: "Karnataka",
+                events: [
+                    ['🎨 Art Expo', 'Jaganmohan Palace', '2026-07-01', '₹130', 'Open'],
+                    ['🍲 Food Carnival', 'Mysore Palace', '2026-07-08', '₹120', 'Open'],
+                    ['🎵 Classical Night', 'Chamundi Hill', '2026-07-15', '₹150', 'Open'],
+                    ['💻 Tech Meetup', 'Infosys Campus', '2026-07-22', '₹180', 'Closed'],
+                    ['🎭 Play Night', 'Rangayana', '2026-07-29', '₹140', 'Open'],
+                    ['🤝 Volunteer Drive', 'Karanji Lake', '2026-08-05', '₹0', 'Open']
+                ]
+            },
+            Vijayawada: {
+                state: "Andhra Pradesh",
+                events: [
+                    ['🎵 Music Fest', 'IGMC Stadium', '2026-07-02', '₹170', 'Open'],
+                    ['🍲 Food Expo', 'Benz Circle', '2026-07-09', '₹130', 'Open'],
+                    ['🎨 Art Show', 'Prakasam Barrage', '2026-07-16', '₹110', 'Open'],
+                    ['💻 Startup Meetup', 'Auto Nagar', '2026-07-23', '₹190', 'Closed'],
+                    ['🎭 Theatre Fest', 'Tummalapalli Kalakshetram', '2026-07-30', '₹150', 'Open'],
+                    ['🤝 Social Service', 'Bhavani Island', '2026-08-06', '₹0', 'Open']
+                ]
+            },
+            Guwahati: {
+                state: "Assam",
+                events: [
+                    ['🎨 Art Expo', 'Srimanta Sankardev Kalakshetra', '2026-07-03', '₹120', 'Open'],
+                    ['🍲 North East Food Fest', 'Nehru Stadium', '2026-07-10', '₹150', 'Open'],
+                    ['🎵 Bihu Night', 'GMC Grounds', '2026-07-17', '₹200', 'Open'],
+                    ['💻 Tech Conference', 'IIT Guwahati', '2026-07-24', '₹250', 'Closed'],
+                    ['🎭 Drama Night', 'Rabindra Bhawan', '2026-07-31', '₹170', 'Open'],
+                    ['🤝 Volunteer Drive', 'Umananda Island', '2026-08-07', '₹0', 'Open']
+                ]
+            },
+            Ranchi: {
+                state: "Jharkhand",
+                events: [
+                    ['🎵 Music Night', 'Morabadi Ground', '2026-07-04', '₹180', 'Open'],
+                    ['🍲 Food Carnival', 'Rock Garden', '2026-07-11', '₹140', 'Open'],
+                    ['🎨 Art Show', 'Tagore Hill', '2026-07-18', '₹110', 'Open'],
+                    ['💻 Startup Meetup', 'BIT Mesra', '2026-07-25', '₹210', 'Closed'],
+                    ['🎭 Play Night', 'Auditorium Khelgaon', '2026-08-01', '₹160', 'Open'],
+                    ['🤝 Social Service', 'Birsa Zoological Park', '2026-08-08', '₹0', 'Open']
+                ]
+            }
+        };
+
+        // Find the nearest matching city
+        let selectedCity = Object.keys(eventsByCity).find(c => city && city.toLowerCase().includes(c.toLowerCase()));
+        if (!selectedCity) selectedCity = 'Hyderabad';
+        const cityData = eventsByCity[selectedCity];
+
+        result.innerHTML = `
+            <div class="alert alert-success">
+                <h4>📍 Nearby Events Near You</h4>
+                <p><strong>City:</strong> ${selectedCity} <br><strong>State:</strong> ${cityData.state}</p>
+                <hr>
+                ${cityData.events.map(event => `
+                    <div class="mb-3 p-2 border-bottom">
+                        <strong>Event Name:</strong> ${event[0]}<br>
+                        <strong>Venue:</strong> ${event[1]}<br>
+                        <strong>City:</strong> ${selectedCity}<br>
+                        <strong>State:</strong> ${cityData.state}<br>
+                        <strong>Date:</strong> ${event[2]}<br>
+                        <strong>Fee:</strong> ${event[3]}<br>
+                        <strong>Registration Status:</strong> ${event[4]}
+                    </div>
+                `).join('')}
+            </div>`;
+
+    }, function() {
+        result.innerHTML = '<div class="alert alert-danger">Please allow location access.</div>';
+    });
+}
+</script>
+</body>
+
+</html>
