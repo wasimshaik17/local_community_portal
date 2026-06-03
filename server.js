@@ -18,6 +18,8 @@ const DB_HOST = process.env.DB_HOST || "127.0.0.1";
 const DB_PORT = Number(process.env.DB_PORT || 3306);
 const DB_USER = process.env.DB_USER || "root";
 const DB_NAME = process.env.DB_NAME || "community_portal";
+const DB_CREATE_DATABASE = process.env.DB_CREATE_DATABASE !== "false";
+const DB_SSL = process.env.DB_SSL === "true";
 
 let dbPool;
 let storageMode = "json";
@@ -147,7 +149,8 @@ async function connectToMysqlServer(){
                     host:DB_HOST,
                     port:DB_PORT,
                     user:DB_USER,
-                    password
+                    password,
+                    ssl:getMysqlSslConfig()
 
                 });
 
@@ -170,6 +173,28 @@ async function connectToMysqlServer(){
 
 }
 
+function getMysqlSslConfig(){
+
+    if(!DB_SSL){
+
+        return undefined;
+
+    }
+
+    if(process.env.DB_CA_CERT){
+
+        return {
+            ca:process.env.DB_CA_CERT.replace(/\\n/g, "\n")
+        };
+
+    }
+
+    return {
+        rejectUnauthorized:process.env.DB_SSL_REJECT_UNAUTHORIZED !== "false"
+    };
+
+}
+
 async function initializeDatabase(){
 
     const {
@@ -177,9 +202,13 @@ async function initializeDatabase(){
         password
     } = await connectToMysqlServer();
 
-    await connection.query(
-        `CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\``
-    );
+    if(DB_CREATE_DATABASE){
+
+        await connection.query(
+            `CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\``
+        );
+
+    }
 
     await connection.end();
 
@@ -190,6 +219,7 @@ async function initializeDatabase(){
         user:DB_USER,
         password,
         database:DB_NAME,
+        ssl:getMysqlSslConfig(),
         waitForConnections:true,
         connectionLimit:10
 
