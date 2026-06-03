@@ -10,7 +10,7 @@ A modern responsive Community Event Portal built using:
 - jQuery
 - Node.js
 - Express.js
-- JSON Database Storage
+- MySQL Database Storage
 
 This project helps users:
 
@@ -142,9 +142,7 @@ Allows users to:
 - Save preferences
 - Validate form inputs
 
-Registration data saves into:
-
-db/registrations/registrations.json
+Registration data saves into the MySQL `registrations` table.
 
 ## feedback.html
 
@@ -154,9 +152,7 @@ Allows users to:
 - Count characters
 - Save feedback data
 
-Feedback data saves into:
-
-db/feedback/feedback.json
+Feedback data saves into the MySQL `feedback` table.
 
 ## db-viewer.html
 
@@ -200,7 +196,7 @@ npm init -y
 Install dependencies:
 
 ```bash
-npm install express cors body-parser
+npm install
 ```
 
 ---
@@ -210,7 +206,7 @@ npm install express cors body-parser
 Run server:
 
 ```bash
-node server.js
+npm start
 ```
 
 ---
@@ -225,16 +221,45 @@ http://localhost:3000
 
 # Database
 
-This project uses:
+This project uses MySQL for live registration and feedback records.
 
-* JSON file storage
-* SQL schema for practice
+Default connection:
 
-Files:
+* Host: `127.0.0.1`
+* Port: `3306`
+* User: `root`
+* Database: `community_portal`
+* Password: `DB_PASSWORD`, `root@123`, or empty
 
-* registrations.json
-* feedback.json
-* community_portal.sql
+You can override these values before starting the app:
+
+```bash
+DB_HOST=127.0.0.1 DB_USER=root DB_PASSWORD=your_password npm start
+```
+
+The server creates the database and these tables automatically:
+
+* `registrations`
+* `feedback`
+
+---
+
+# Sharing The Link
+
+For someone on the same Wi-Fi/network, start the server and share:
+
+```text
+http://YOUR-COMPUTER-IP:3000/pages/register.html
+http://YOUR-COMPUTER-IP:3000/pages/feedback.html
+```
+
+To share publicly on the internet, deploy the Node app to a hosting service and connect it to a hosted MySQL database. Then share the deployed URLs for:
+
+```text
+/pages/register.html
+/pages/feedback.html
+/pages/db-viewer.html
+```
 
 ---
 
@@ -263,7 +288,6 @@ Files:
 
 # Future Improvements
 
-* MySQL integration
 * Authentication system
 * Admin login
 * Real-time notifications

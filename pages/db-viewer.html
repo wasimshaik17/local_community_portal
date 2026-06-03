@@ -216,7 +216,7 @@
 
             <div class="custom-form text-center">
 
-                <h2 class="text-success">
+                <h2 id="databaseStatus" class="text-success">
 
                     LIVE
 
@@ -406,7 +406,7 @@
 
                 <strong>
 
-                    db/registrations/registrations.json
+                    MySQL table: registrations
 
                 </strong>
 
@@ -418,7 +418,7 @@
 
                 <strong>
 
-                    db/feedback/feedback.json
+                    MySQL table: feedback
 
                 </strong>
 
@@ -426,8 +426,7 @@
 
             <li>
 
-                Data updates dynamically
-                through Node.js server APIs.
+                Data updates dynamically through Node.js server APIs.
 
             </li>
 
@@ -769,6 +768,28 @@ $(document).ready(function(){
 loadRegistrations();
 
 loadFeedback();
+
+async function loadDatabaseStatus(){
+
+    try{
+
+        const response = await fetch("/api/status");
+        const data = await response.json();
+        const status = document.getElementById("databaseStatus");
+
+        status.innerText = data.storage ? data.storage.toUpperCase() : "LIVE";
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+loadDatabaseStatus();
 
 </script>
 

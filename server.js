@@ -20,6 +20,7 @@ const DB_USER = process.env.DB_USER || "root";
 const DB_NAME = process.env.DB_NAME || "community_portal";
 
 let dbPool;
+let storageMode = "json";
 
 /* =========================================
    MIDDLEWARE
@@ -224,11 +225,281 @@ async function initializeDatabase(){
         `MySQL Connected: ${DB_USER}@${DB_HOST}:${DB_PORT}/${DB_NAME}`
     );
 
+    storageMode = "mysql";
+
 }
 
 function awaitQuery(sql, params = []){
 
     return dbPool.execute(sql, params);
+
+}
+
+function readJson(filePath){
+
+    return JSON.parse(
+        fs.readFileSync(filePath, "utf8") || "[]"
+    );
+
+}
+
+function writeJson(filePath, data){
+
+    fs.writeFileSync(
+        filePath,
+        JSON.stringify(data, null, 2)
+    );
+
+}
+
+function normalizeRegistration(body){
+
+    return {
+        fullName: (body.fullName || body.full_name || "").trim(),
+        email: (body.email || "").trim(),
+        phone: (body.phone || "").trim(),
+        eventType: (body.eventType || body.event_type || body.event_name || "").trim(),
+        eventDate: body.eventDate || body.event_date || null,
+        message: (body.message || body.feedback_notes || "").trim()
+    };
+
+}
+
+function normalizeFeedback(body){
+
+    return {
+        fullName: (body.fullName || body.full_name || body.name || "").trim(),
+        email: (body.email || "").trim(),
+        phone: (body.phone || "").trim(),
+        eventName: (body.eventName || body.event_name || "").trim(),
+        rating: body.rating,
+        comments: (body.comments || body.feedback || "").trim()
+    };
+
+}
+
+function createId(){
+
+    return Date.now() * 1000 + Math.floor(Math.random() * 1000);
+
+}
+
+async function saveRegistration(registration){
+
+    const {
+        fullName,
+        email,
+        phone,
+        eventType,
+        eventDate,
+        message
+    } = registration;
+
+    if(dbPool){
+
+        const [existingRegistrations] =
+            await awaitQuery(
+                `
+                    SELECT id
+                    FROM registrations
+                    WHERE email = ?
+                    AND event_type = ?
+                    AND event_date <=> ?
+                    LIMIT 1
+                `,
+                [
+                    email,
+                    eventType,
+                    eventDate || null
+                ]
+            );
+
+        if(existingRegistrations.length > 0){
+
+            return false;
+
+        }
+
+        await awaitQuery(
+            `
+                INSERT INTO registrations
+                (
+                    id,
+                    full_name,
+                    email,
+                    phone,
+                    event_type,
+                    event_date,
+                    message,
+                    created_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            `,
+            [
+                createId(),
+                fullName,
+                email,
+                phone || null,
+                eventType,
+                eventDate || null,
+                message || null,
+                new Date()
+            ]
+        );
+
+        return true;
+
+    }
+
+    const registrations = readJson(registrationsFile);
+
+    const alreadyRegistered = registrations.some(item =>
+        item.email === email &&
+        item.eventType === eventType &&
+        (item.eventDate || null) === (eventDate || null)
+    );
+
+    if(alreadyRegistered){
+
+        return false;
+
+    }
+
+    registrations.push({
+        id:createId(),
+        fullName,
+        email,
+        phone,
+        eventType,
+        eventDate:eventDate || null,
+        message,
+        createdAt:new Date().toISOString()
+    });
+
+    writeJson(registrationsFile, registrations);
+
+    return true;
+
+}
+
+async function saveFeedback(feedback){
+
+    const {
+        fullName,
+        email,
+        phone,
+        eventName,
+        rating,
+        comments
+    } = feedback;
+
+    if(dbPool){
+
+        await awaitQuery(
+            `
+                INSERT INTO feedback
+                (
+                    id,
+                    full_name,
+                    email,
+                    phone,
+                    event_name,
+                    rating,
+                    comments,
+                    created_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            `,
+            [
+                createId(),
+                fullName,
+                email,
+                phone || null,
+                eventName,
+                Number(rating),
+                comments,
+                new Date()
+            ]
+        );
+
+        return;
+
+    }
+
+    const feedbacks = readJson(feedbackFile);
+
+    feedbacks.push({
+        id:createId(),
+        fullName,
+        email,
+        phone,
+        eventName,
+        rating,
+        comments,
+        createdAt:new Date().toISOString()
+    });
+
+    writeJson(feedbackFile, feedbacks);
+
+}
+
+async function getRegistrations(){
+
+    if(dbPool){
+
+        const [registrations] =
+            await awaitQuery(`
+                SELECT
+                    id,
+                    full_name AS fullName,
+                    email,
+                    phone,
+                    event_type AS eventType,
+                    event_date AS eventDate,
+                    message,
+                    created_at AS createdAt
+                FROM registrations
+                ORDER BY created_at DESC
+            `);
+
+        return registrations;
+
+    }
+
+    return readJson(registrationsFile)
+        .sort((first, second) =>
+            new Date(second.createdAt) - new Date(first.createdAt)
+        );
+
+}
+
+async function getFeedback(){
+
+    if(dbPool){
+
+        const [feedbacks] =
+            await awaitQuery(`
+                SELECT
+                    id,
+                    full_name AS fullName,
+                    email,
+                    phone,
+                    event_name AS eventName,
+                    rating,
+                    comments,
+                    created_at AS createdAt
+                FROM feedback
+                ORDER BY created_at DESC
+            `);
+
+        return feedbacks;
+
+    }
+
+    return readJson(feedbackFile)
+        .sort((first, second) =>
+            new Date(second.createdAt) - new Date(first.createdAt)
+        );
 
 }
 
@@ -425,29 +696,31 @@ app.post("/register", async (req, res) => {
             eventDate,
             message
 
-        } = req.body;
+        } = normalizeRegistration(req.body);
 
-        const [existingRegistrations] =
-            await awaitQuery(
-                `
-                    SELECT id
-                    FROM registrations
-                    WHERE email = ?
-                    AND event_type = ?
-                    AND event_date <=> ?
-                    LIMIT 1
-                `,
-                [
-                    email,
-                    eventType,
-                    eventDate || null
-                ]
-            );
+        if(!fullName || !email || !eventType){
 
-        const alreadyRegistered =
-            existingRegistrations.length > 0;
+            return res.status(400).json({
 
-        if(alreadyRegistered){
+                success:false,
+
+                message:"Full name, email and event are required"
+
+            });
+
+        }
+
+        const saved =
+            await saveRegistration({
+                fullName,
+                email,
+                phone,
+                eventType,
+                eventDate,
+                message
+            });
+
+        if(!saved){
 
             return res.json({
 
@@ -460,39 +733,14 @@ app.post("/register", async (req, res) => {
 
         }
 
-        await awaitQuery(
-            `
-                INSERT INTO registrations
-                (
-                    id,
-                    full_name,
-                    email,
-                    phone,
-                    event_type,
-                    event_date,
-                    message,
-                    created_at
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            `,
-            [
-                Date.now(),
-                fullName,
-                email,
-                phone || null,
-                eventType,
-                eventDate || null,
-                message || null,
-                new Date()
-            ]
-        );
-
         res.json({
 
             success:true,
 
             message:
-            "Registration saved successfully"
+            "Registration saved successfully",
+
+            storage:storageMode
 
         });
 
@@ -532,41 +780,37 @@ app.post("/feedback", async (req, res) => {
             rating,
             comments
 
-        } = req.body;
+        } = normalizeFeedback(req.body);
 
-        await awaitQuery(
-            `
-                INSERT INTO feedback
-                (
-                    id,
-                    full_name,
-                    email,
-                    phone,
-                    event_name,
-                    rating,
-                    comments,
-                    created_at
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            `,
-            [
-                Date.now(),
-                fullName,
-                email,
-                phone || null,
-                eventName,
-                Number(rating),
-                comments,
-                new Date()
-            ]
-        );
+        if(!fullName || !email || !eventName || !rating || !comments){
+
+            return res.status(400).json({
+
+                success:false,
+
+                message:"Full name, email, event, rating and comments are required"
+
+            });
+
+        }
+
+        await saveFeedback({
+            fullName,
+            email,
+            phone,
+            eventName,
+            rating,
+            comments
+        });
 
         res.json({
 
             success:true,
 
             message:
-            "Feedback saved successfully"
+            "Feedback saved successfully",
+
+            storage:storageMode
 
         });
 
@@ -599,20 +843,8 @@ app.get(
 
     try{
 
-        const [registrations] =
-            await awaitQuery(`
-                SELECT
-                    id,
-                    full_name AS fullName,
-                    email,
-                    phone,
-                    event_type AS eventType,
-                    event_date AS eventDate,
-                    message,
-                    created_at AS createdAt
-                FROM registrations
-                ORDER BY created_at DESC
-            `);
+        const registrations =
+            await getRegistrations();
 
         res.json(registrations);
 
@@ -645,20 +877,8 @@ app.get(
 
     try{
 
-        const [feedbacks] =
-            await awaitQuery(`
-                SELECT
-                    id,
-                    full_name AS fullName,
-                    email,
-                    phone,
-                    event_name AS eventName,
-                    rating,
-                    comments,
-                    created_at AS createdAt
-                FROM feedback
-                ORDER BY created_at DESC
-            `);
+        const feedbacks =
+            await getFeedback();
 
         res.json(feedbacks);
 
@@ -678,6 +898,15 @@ app.get(
         });
 
     }
+
+});
+
+app.get("/api/status", (req, res) => {
+
+    res.json({
+        success:true,
+        storage:storageMode
+    });
 
 });
 
@@ -702,6 +931,13 @@ app.use((req, res) => {
 ========================================= */
 
 initializeDatabase()
+.catch(error => {
+
+    console.warn("MySQL connection failed; using local JSON storage instead.");
+    console.warn(error.message);
+    storageMode = "json";
+
+})
 .then(() => {
 
     app.listen(PORT, () => {
@@ -713,6 +949,9 @@ initializeDatabase()
 =========================================
 
  Server Running Successfully
+
+ Storage:
+ ${storageMode.toUpperCase()}
 
  URL:
  http://localhost:${PORT}
@@ -728,15 +967,4 @@ initializeDatabase()
     `);
 
     });
-
-})
-.catch(error => {
-
-    console.error("MySQL connection failed.");
-    console.error(
-        "Check that MySQL is running and the root password is DB_PASSWORD, root@123, or empty."
-    );
-    console.error(error.message);
-    process.exit(1);
-
 });

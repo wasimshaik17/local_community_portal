@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+db/registrations/*.json
+db/feedback/*.json
+.env
+npm-debug.log*
